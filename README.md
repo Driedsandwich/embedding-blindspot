@@ -8,7 +8,7 @@ A browser word game that uses MiniLM to map English words and shows where its si
 2. In the opening challenge, start at **compare** and click **test**, then **examine**, then **analyze**. For keyboard play, press **Tab** once, then **Enter** three times.
 3. The game shows **Target reached**, your three-move route, and the human rating and MiniLM score for **compare** and **analyze**.
 
-On the first visit, the browser loads 7.68 MB of precomputed MiniLM vectors, part of 7.93 MB of game data. In five fresh desktop Chromium sessions on a local server, the median time from opening the page to the map being ready was 0.207 seconds. The offline benchmark recorded 9.94 seconds to load the 90.4 MB MiniLM model and generate the vectors. [Offline build record](evidence/build.json)
+On the first visit, the browser loads 7.68 MB of precomputed MiniLM vectors, part of 7.93 MB of game data. The offline benchmark recorded 9.94 seconds to load the 90.4 MB MiniLM model and generate the vectors. [Offline build record](evidence/build.json)
 
 MiniLM encodes 5,000 isolated English words into 384-dimensional vectors. Each word has 16 neighbors in the precomputed graph. The game displays cosine similarity to the target as a percentage, and the map positions are schematic. Progress lasts for the current page session. Open **Blind spot study** to see the benchmark and ranked examples.
 
@@ -33,7 +33,7 @@ The recorded pass threshold was an improvement of **+0.15**. The game includes *
 
 ## Sources and licenses
 
-- **SimLex-999.** Felix Hill, Roi Reichart and Anna Korhonen. 2015. SimLex-999: Evaluating Semantic Models with (Genuine) Similarity Estimation. Computational Linguistics. (arXiv 1408.3456). The authors' dataset page requests this citation and lists no license. The benchmark used the Yuti **CC BY 4.0** distribution at revision `e87197824261f272ad1e9c02e32db3144bbeb0ca`, checked against the authors' release. The scored-pairs CSV retains all 999 pairs and their human ratings and adds MiniLM and character n-gram scores, human and MiniLM percentiles, their percentile gap, and a rank for eligible pairs. [Scored pairs](evidence/scored-pairs.csv) · [Paper](https://aclanthology.org/J15-4004/) · [Authors' dataset](https://fh295.github.io/simlex.html) · [Licensed distribution](https://huggingface.co/datasets/Yuti/SimLex-999) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **SimLex-999.** Felix Hill, Roi Reichart and Anna Korhonen. 2015. SimLex-999: Evaluating Semantic Models with (Genuine) Similarity Estimation. Computational Linguistics. (arXiv 1408.3456). The authors' dataset page requests this citation and lists no license. The benchmark used the Yuti **CC BY 4.0** distribution at revision `e87197824261f272ad1e9c02e32db3144bbeb0ca`, checked against the authors' release. `inputs/simlex-original.zip` is that release as downloaded from the authors' page and is used only for this check. The scored-pairs CSV retains all 999 pairs and their human ratings and adds MiniLM and character n-gram scores, human and MiniLM percentiles, their percentile gap, and a rank for eligible pairs. [Scored pairs](evidence/scored-pairs.csv) · [Paper](https://aclanthology.org/J15-4004/) · [Authors' dataset](https://fh295.github.io/simlex.html) · [Licensed distribution](https://huggingface.co/datasets/Yuti/SimLex-999) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **FrequencyWords 2018 English** by Hermit Dave. The project filters and sorts the list and adds SimLex terms. The adapted vocabulary in `data/map.json` is shared under **CC BY-SA 4.0**. [Source](https://github.com/hermitdave/FrequencyWords#license) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - **CMUdict**, copyright 1993–2015 Carnegie Mellon University, was used as a lexical filter and is distributed under a **BSD-style license**. [Source](https://github.com/cmusphinx/cmudict) · [Bundled license](inputs/cmudict.LICENSE)
 - **all-MiniLM-L6-v2** by sentence-transformers, ONNX export by Xenova. The **Apache-2.0** weights in `inputs/model.onnx` are 90,387,606 bytes and are used for offline vector generation. The browser uses the generated vectors. [Model card](https://huggingface.co/Xenova/all-MiniLM-L6-v2) · [Bundled license](inputs/Apache-2.0.txt)
@@ -45,6 +45,7 @@ The recorded pass threshold was an improvement of **+0.15**. The game includes *
 This project was built with AI tools. The AI-generated parts are:
 - Code, evaluation scripts, browser checks and this README: written by OpenAI Codex (GPT-6.2 Sol) running as a coding agent.
 - Planning, the design of the tests against non-AI baselines, and review of the results: Claude (Anthropic) agents.
+- Interface mock-ups used to choose the layout and colours: generated with Codex's image tool.
 - The project idea was chosen from candidates proposed by several AI models (Claude, GPT, Grok and Gemini) and ranked against the hackathon's published judging criteria.
 
 Pre-existing components are the models, datasets and libraries listed under Sources and licenses. Everything else in this repository was written during AI OpenBuild, starting on 30 November 2026.
