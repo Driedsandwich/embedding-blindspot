@@ -1,52 +1,68 @@
 # Embedding Blindspot
 
-A browser word game about where an AI model's idea of similarity diverges from human ratings. Navigate a map of English words by stepping from one word to a MiniLM neighbor.
+A browser word game that uses MiniLM to map English words and shows where its similarity rankings diverge from human ratings.
 
-**Try it in three moves.** Open the published project site at `https://<owner>.github.io/embedding-blindspot/`. To try it locally, run `npm run serve` from this directory and open the URL it prints. On the opening challenge, choose **test**, **examine**, then **analyze** to reach the target from **compare**. With a keyboard, press **Tab** once to focus **test**, then press **Enter** three times. Open **Blind spot study** to see the benchmark and ranked examples.
+## How to try it
 
-**What the AI does.** MiniLM encodes 5,000 isolated English words into 384-dimensional vectors. The game reads those bundled vectors and a precomputed graph of 16 nearest neighbors per word. Target proximity is cosine similarity displayed as a percentage. The map positions are schematic. Play progress lasts for the current page session.
+1. On a computer, open the game in Chrome or Edge. [https://driedsandwich.github.io/embedding-blindspot/](https://driedsandwich.github.io/embedding-blindspot/)
+2. In the opening challenge, start at **compare** and click **test**, then **examine**, then **analyze**. For keyboard play, press **Tab** once, then **Enter** three times.
+3. The game shows **Target reached**, your three-move route, and the human rating and MiniLM score for **compare** and **analyze**.
+
+On the first visit, the browser loads 7.68 MB of precomputed MiniLM vectors, part of 7.93 MB of game data. In five fresh desktop Chromium sessions on a local server, the median time from opening the page to the map being ready was 0.207 seconds. The offline benchmark recorded 9.94 seconds to load the 90.4 MB MiniLM model and generate the vectors. [Offline build record](evidence/build.json)
+
+MiniLM encodes 5,000 isolated English words into 384-dimensional vectors. Each word has 16 neighbors in the precomputed graph. The game displays cosine similarity to the target as a percentage, and the map positions are schematic. Progress lasts for the current page session. Open **Blind spot study** to see the benchmark and ranked examples.
 
 ## Benchmark
 
-Spearman ρ against human similarity ratings across all **999** SimLex-999 pairs, using average ranks for ties. The character baseline compares boundary-padded character bigram and trigram counts with cosine similarity. [Original benchmark record](evidence/build.json) · [Scored pairs](evidence/scored-pairs.csv)
+The benchmark uses all **999** SimLex-999 pairs and assigns average ranks to ties. The spelling-based baseline compares boundary-padded character bigram and trigram counts using cosine similarity. [Benchmark record](evidence/build.json) · [Scored pairs](evidence/scored-pairs.csv)
 
-| Method | Spearman ρ |
+| Method | Spearman rank correlation (ρ) with SimLex-999 human similarity ratings |
 | --- | ---: |
-| MiniLM cosine | 0.44618308079082153 |
-| Character n-gram cosine | 0.025260543200330596 |
-| Improvement, rounded to six decimal places | +0.420923 |
+| MiniLM cosine | 0.4462 |
+| Character n-gram cosine | 0.02526 |
+| Improvement (Δρ) | +0.4209 |
 
-The original pass threshold was an improvement of **+0.15**. The game includes **30** challenges and the study displays **20** ranked blind spots. [Shortest routes](evidence/challenges.csv) · [Ranked blind spots](evidence/blindspots.csv)
+The recorded pass threshold was an improvement of **+0.15**. The game includes **30** challenges, and the study displays **20** ranked blind spots. [Shortest routes](evidence/challenges.csv) · [Ranked blind spots](evidence/blindspots.csv)
 
-## Limits
+## Limitations
 
-- The benchmark covers one English dataset, one model, and one spelling-based baseline. The model sees isolated words with no sentence context. Challenges favor reachable word pairs with high human ratings and large human–model rank gaps.
-- Headless Chromium completed all 30 routes at both 1440 × 900 and 390 × 844 on a local server mounted at `/embedding-blindspot/`. The opening challenge and main controls passed keyboard-only checks. The GitHub Pages production host, other browser engines, and screen readers were outside the test scope. [Browser results](evidence/browser.json) · [Release summary](summary.json)
+- A “blind spot” is a gap between MiniLM's similarity ranking and the human ratings in SimLex-999. SimLex-999 asks how alike two words are and treats strength of association as a separate property. A rank gap alone cannot establish a model error. For example, humans rated **bubble** and **suds** 8.57/10. The pair's percentile was 93.3% in the human rankings and 1.10% in the MiniLM rankings. [Ranked blind spots](evidence/blindspots.csv)
+- The benchmark covers one English dataset, one model, and one spelling-based baseline. The model sees isolated words without sentence context. Challenges favor reachable word pairs with high human ratings and large human–model rank gaps.
+- Headless Chromium completed all 30 routes at both 1440 × 900 and 390 × 844 on a local server mounted at `/embedding-blindspot/`. The opening challenge and main controls passed keyboard-only checks. The GitHub Pages deployment, Chrome and Edge, and screen readers remain unverified. [Browser results](evidence/browser.json)
 - The measured palette pairs reached at least 5.80:1 for text and 3.45:1 for interface indicators. Some map labels overlap the target diamond outline. The glyph pixel check fell below 4.5:1 in 12 of 120 measured states, with a minimum of 1.00:1 at the outline. The target word is also displayed above the map. [Browser results](evidence/browser.json) · [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 
 ## Sources and licenses
 
-- **SimLex-999** by Felix Hill, Roi Reichart, and Anna Korhonen (2015). The benchmark used the Yuti **CC BY 4.0** distribution at revision `e87197824261f272ad1e9c02e32db3144bbeb0ca`, checked against the authors' release. The derived data adds predictions, percentile ranks, and routes. [Paper](https://aclanthology.org/J15-4004/) · [Authors' dataset](https://fh295.github.io/simlex.html) · [Licensed distribution](https://huggingface.co/datasets/Yuti/SimLex-999) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **SimLex-999.** Felix Hill, Roi Reichart and Anna Korhonen. 2015. SimLex-999: Evaluating Semantic Models with (Genuine) Similarity Estimation. Computational Linguistics. (arXiv 1408.3456). The authors' dataset page requests this citation and lists no license. The benchmark used the Yuti **CC BY 4.0** distribution at revision `e87197824261f272ad1e9c02e32db3144bbeb0ca`, checked against the authors' release. The scored-pairs CSV retains all 999 pairs and their human ratings and adds MiniLM and character n-gram scores, human and MiniLM percentiles, their percentile gap, and a rank for eligible pairs. [Scored pairs](evidence/scored-pairs.csv) · [Paper](https://aclanthology.org/J15-4004/) · [Authors' dataset](https://fh295.github.io/simlex.html) · [Licensed distribution](https://huggingface.co/datasets/Yuti/SimLex-999) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **FrequencyWords 2018 English** by Hermit Dave. The project filters and sorts the list and adds SimLex terms. The adapted vocabulary in `data/map.json` is shared under **CC BY-SA 4.0**. [Source](https://github.com/hermitdave/FrequencyWords#license) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-- **CMUdict**, copyright 1993–2015 Carnegie Mellon University, was used as a lexical filter. [Source](https://github.com/cmusphinx/cmudict) · [Bundled license](inputs/cmudict.LICENSE)
+- **CMUdict**, copyright 1993–2015 Carnegie Mellon University, was used as a lexical filter and is distributed under a **BSD-style license**. [Source](https://github.com/cmusphinx/cmudict) · [Bundled license](inputs/cmudict.LICENSE)
 - **all-MiniLM-L6-v2** by sentence-transformers, ONNX export by Xenova. The **Apache-2.0** weights in `inputs/model.onnx` are 90,387,606 bytes and are used for offline vector generation. The browser uses the generated vectors. [Model card](https://huggingface.co/Xenova/all-MiniLM-L6-v2) · [Bundled license](inputs/Apache-2.0.txt)
 - **Newsreader** and **DM Sans** Latin web fonts are bundled under **SIL OFL 1.1**. [Newsreader license](fonts/newsreader-OFL.txt) · [DM Sans license](fonts/dm-sans-OFL.txt)
+- **Playwright Core** (Apache-2.0) and **axe-core** (MPL-2.0) run the browser checks. **NumPy**, **ONNX Runtime**, **PyArrow** and **Tokenizers** support offline generation. [JavaScript dependencies](package-lock.json) · [Python dependencies](requirements.txt)
 
-**AI authorship.** OpenAI Codex wrote the previous interface, map rendering, browser checks, and documentation. For this release Codex applied the supplied blue-amber colors, prepared the Pages layout, adapted and ran the verification scripts, captured the screenshots, and revised this README. The word graph, model weights, vectors, benchmark outputs, and solver come from the previous build.
+## Built with AI
+
+This project was built with AI tools. The AI-generated parts are:
+- Code, evaluation scripts, browser checks and this README: written by OpenAI Codex (GPT-6.2 Sol) running as a coding agent.
+- Planning, the design of the tests against non-AI baselines, and review of the results: Claude (Anthropic) agents.
+- The project idea was chosen from candidates proposed by several AI models (Claude, GPT, Grok and Gemini) and ranked against the hackathon's published judging criteria.
+
+Pre-existing components are the models, datasets and libraries listed under Sources and licenses. Everything else in this repository was written during AI OpenBuild, starting on 30 November 2026.
 
 License: to be added
 
-## Publish and verify
-
-Copy the contents of this directory, including `.nojekyll` and `index.html`, into the root of the `embedding-blindspot` repository. Push with Git, then set the Pages source to your branch and `/(root)`. The site is ready to serve as static files. Its scripts, styles, fonts, and play data load from relative URLs. GitHub's browser upload limit is 25 MiB per file, so use Git for the bundled model. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) · [File size limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) · [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
-
-With Node.js 20 or later, use the following commands from the repository root to repeat the checks and screenshots.
+## Reproduce locally
 
 ```sh
 npm ci
 npm test
 npm run browser:install -- --only-shell
 npm run test:browser
+npm run serve
 ```
 
-To use an existing Chromium executable, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` before running the browser check. Screenshots are in [screens/](screens/). Desktop images show keyboard focus and mobile images use a touch viewport. For offline regeneration, install the Python packages in [requirements.txt](requirements.txt) and run `python3 scripts/precompute.py` with the bundled [inputs](inputs/).
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/precompute.py
+```
