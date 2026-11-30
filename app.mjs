@@ -14,8 +14,8 @@ function element(tag, content, className) {
 
 function buildStudy(study) {
   const signals = [
-    ['MiniLM Spearman ρ', String(study.withAI)],
-    ['Character n-gram Spearman ρ', String(study.withoutAI)],
+    ['MiniLM Spearman ρ', study.withAI.toFixed(4)],
+    ['Character n-gram Spearman ρ', study.withoutAI.toFixed(5)],
     ['SimLex-999 pairs', String(study.pairs)],
   ];
   for (const [label, value] of signals) {

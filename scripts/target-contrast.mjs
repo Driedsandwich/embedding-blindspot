@@ -23,12 +23,13 @@ export async function inspectTargetContrast(page) {
     }
   }
 
-  // Capture the canvas under the transparent label, then locate its glyphs.
+  // Capture the backing with the text hidden, then remove it for the glyph mask.
   const underlay = await layer('.target-label { color: transparent !important }');
   const mask = await layer(`
     #map-drawing, .map-item:not(.target-label) { visibility: hidden }
     #map-stage { background: white }
     .target-label { color: black !important; outline: none !important }
+    .target-label span { background: transparent !important }
   `);
   const sample = await page.evaluate(async ({ foreground, width, height, mask, underlay }) => {
     async function pixels(encoded) {

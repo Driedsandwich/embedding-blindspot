@@ -373,8 +373,13 @@ button.node:hover, button.node.hinted {
   overflow-wrap: anywhere;
 }
 
-.target-label span { max-inline-size: 80%; }
+.target-label span {
+  max-inline-size: 80%;
+  background: var(--panel);
+}
+
 .target-label.reached, .target-label.is-hovered { color: var(--panel); }
+.target-label.reached span, .target-label.is-hovered span { background: var(--ink); }
 
 .map-footer {
   min-block-size: var(--map-foot-height);

@@ -239,7 +239,7 @@ try {
   await keyActivate(page, page.getByRole('link', { name: 'Blind spot study' }));
   await page.getByRole('heading', { name: 'Where the model misses' }).waitFor();
   assert.equal(await page.locator('#blindspot-rows tr').count(), 20);
-  assert.equal(await page.locator('#study-scores dd').first().textContent(), String(data.withAI));
+  assert.deepEqual(await page.locator('#study-scores dd').allTextContents(), ['0.4462', '0.02526', '999']);
   await audit(page, 'study');
   await keyActivate(page, page.getByRole('link', { name: 'Back to play' }));
   await page.locator('#study').waitFor({ state: 'hidden' });
@@ -333,6 +333,8 @@ try {
     pageErrors: errors.length,
   };
   assert.deepEqual(overlaps, [], 'Some mobile labels overlap or leave the map');
+  assert.equal(report.targetContrast.statesMeasured, 120);
+  assert.deepEqual(report.targetContrast.belowThreshold, [], 'Some target glyphs fall below 4.5:1');
   const json = JSON.stringify(report, null, 2) + '\n';
   await writeFile(new URL('../evidence/browser.json', import.meta.url), json);
   process.stdout.write(json);
