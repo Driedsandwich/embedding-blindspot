@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Find a route between words on MiniLM’s map of similarity.">
+  <title>Embedding Blindspot</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>Embedding Blindspot</h1>
+      <p>Runs in your browser. No sign-up, no key — your data never leaves your device.</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="load-status" role="status">Loading the word map…</p>
+    <noscript><p>Enable JavaScript to play Embedding Blindspot.</p></noscript>
+
+    <section id="play" aria-label="Word game" hidden>
+      <dl class="scoreboard">
+        <div><dt>Current</dt><dd id="current-word"></dd></div>
+        <div><dt>Target</dt><dd id="goal-word"></dd></div>
+        <div><dt>Moves</dt><dd id="move-count"></dd></div>
+      </dl>
+
+      <div class="instructions">
+        <p id="instruction"></p>
+        <p id="move-rule">At the move limit, undo or restart to try again.</p>
+      </div>
+
+      <div class="workspace">
+        <section class="map-panel" aria-labelledby="map-heading">
+          <header class="map-header">
+            <h2 id="map-heading">Word map</h2>
+            <span id="neighbor-count"></span>
+          </header>
+          <div class="map-stage" id="map-stage">
+            <canvas id="map-drawing" aria-hidden="true"></canvas>
+            <div id="map-labels"></div>
+          </div>
+          <div class="map-footer">
+            <ul class="legend" aria-label="Map legend">
+              <li><i class="legend-current" aria-hidden="true"></i>Current</li>
+              <li><i class="legend-nearby" aria-hidden="true"></i>Nearby</li>
+              <li><i class="legend-target" aria-hidden="true"></i>Target</li>
+            </ul>
+            <button class="control more-button" id="more-button" type="button" aria-expanded="false" aria-controls="other-neighbors">
+              <span id="more-label"></span><i class="chevron" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="other-neighbors" id="other-neighbors" hidden>
+            <div class="neighbor-heading">
+              <h3>More nearby words</h3>
+              <label class="sort-label">Sort by
+                <select id="sort">
+                  <option value="current">Closest to current</option>
+                  <option value="goal">Closest to target</option>
+                </select>
+              </label>
+            </div>
+            <div id="other-choices" class="other-choices"></div>
+          </div>
+        </section>
+
+        <aside class="rail" aria-label="Target proximity and route">
+          <section class="proximity" aria-labelledby="proximity-heading">
+            <div class="rail-heading">
+              <h2 id="proximity-heading">Target proximity</h2>
+              <span class="model">MiniLM-L6-v2</span>
+            </div>
+            <p id="proximity-value" class="proximity-value"></p>
+            <div class="meter" id="proximity-meter" aria-hidden="true"><span></span></div>
+            <div class="meter-scale" aria-hidden="true"><span>−100%</span><span>0</span><span>100%</span></div>
+            <p id="proximity-description" class="description"></p>
+          </section>
+
+          <section class="route" aria-labelledby="route-heading">
+            <h2 id="route-heading" tabindex="-1"></h2>
+            <p id="route-intro" class="route-intro">See your route and how the starting pair scored with people and MiniLM.</p>
+            <p id="blindspot-note" class="description"><strong>Blind spots</strong> are words that feel close to people but sit far apart in the model.</p>
+            <ol id="route-words" aria-label="Your route" hidden></ol>
+            <dl id="pair-metrics" class="pair-metrics" hidden>
+              <div><dt>SimLex-999 rating</dt><dd id="human-score"></dd></div>
+              <div><dt>MiniLM cosine for the pair</dt><dd id="pair-score"></dd></div>
+            </dl>
+            <p id="hint-message" class="description hint-message" hidden></p>
+          </section>
+
+          <div class="rail-footer">
+            <p class="keyboard-tip"><kbd>Tab</kbd> to focus <span aria-hidden="true">·</span> <kbd>Enter</kbd> to move</p>
+            <div class="play-actions">
+              <button class="control" id="undo" type="button">Undo</button>
+              <button class="control" id="restart" type="button">Restart</button>
+              <button class="control control-ink" id="hint" type="button">Get a hint</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="utilities">
+        <div class="challenge-controls">
+          <label for="challenge">Challenge</label>
+          <select id="challenge"></select>
+          <span id="progress"></span>
+        </div>
+        <div class="utility-links">
+          <button class="link-button" type="button" id="rules-button">How to play</button>
+          <a href="#study">Blind spot study <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <p id="game-status" class="visually-hidden" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section class="study" id="study" aria-labelledby="study-heading" hidden>
+      <p><a href="#play">← Back to play</a></p>
+      <h2 id="study-heading" tabindex="-1">Where the model misses</h2>
+      <p>SimLex-999 human similarity ratings compared with MiniLM and a character n-gram baseline.</p>
+      <dl class="study-scores" id="study-scores"></dl>
+      <h3>20 largest rank gaps</h3>
+      <p>Among pairs with a human score of at least 7 out of 10, ranked by human percentile minus AI percentile.</p>
+      <div class="table-frame" role="region" aria-label="Ranked blind spots, scrollable table" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Pair</th><th scope="col">Human / 10</th><th scope="col">MiniLM cosine</th><th scope="col">Character cosine</th><th scope="col">Rank gap</th></tr></thead>
+          <tbody id="blindspot-rows"></tbody>
+        </table>
+      </div>
+      <p><a href="./credits.txt">Data sources and licenses</a></p>
+    </section>
+  </main>
+
+  <dialog id="rules" aria-labelledby="rules-heading">
+    <form method="dialog">
+      <h2 id="rules-heading">How to play</h2>
+      <p>Choose any nearby word to move there. Your choices come from the current word’s 16 closest neighbors in MiniLM. The map shows connections, and the position of a word is schematic.</p>
+      <p>The move limit equals the shortest route for the challenge. If you run out of moves, undo a move or restart. A hint finds a shortest route from your current word.</p>
+      <p>If you get stuck, you can reveal a shortest route from the start.</p>
+      <button class="control" id="reveal" type="button" aria-expanded="false" aria-controls="solution">Reveal shortest route</button>
+      <p id="solution" hidden></p>
+      <button class="control control-ink close-rules" type="submit">Back to game</button>
+    </form>
+  </dialog>
+</body>
+</html>

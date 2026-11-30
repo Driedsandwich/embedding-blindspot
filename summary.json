@@ -1,0 +1,48 @@
+{
+  "project": "Embedding Blindspot",
+  "repo_name": "embedding-blindspot",
+  "palette": "blue-amber",
+  "max_file_bytes": 90387606,
+  "total_bytes": 104801253,
+  "files_over_100mb": [],
+  "screens": [
+    "screens/desktop-1440x900-start.png",
+    "screens/desktop-1440x900-after-move.png",
+    "screens/mobile-390x844-start.png",
+    "screens/mobile-390x844-after-move.png"
+  ],
+  "commands": [
+    {
+      "cmd": "npm ci --no-audit --no-fund",
+      "rc": 0
+    },
+    {
+      "cmd": "npm test",
+      "rc": 0
+    },
+    {
+      "cmd": "sha256sum inputs/model.onnx",
+      "rc": 0
+    },
+    {
+      "cmd": "PLAYWRIGHT_CHROMIUM_EXECUTABLE=\"$(find \"$HOME/.cache/ms-playwright\" -type f -name chrome-headless-shell -print -quit)\" npm run test:browser",
+      "rc": 0
+    },
+    {
+      "cmd": "PLAYWRIGHT_CHROMIUM_EXECUTABLE=\"$(find \"$HOME/.cache/ms-playwright\" -type f -name chrome-headless-shell -print -quit)\" npm run test:browser",
+      "rc": 143
+    },
+    {
+      "cmd": "PLAYWRIGHT_CHROMIUM_EXECUTABLE=\"$(find \"$HOME/.cache/ms-playwright\" -type f -name chrome-headless-shell -print -quit)\" npm run test:browser > \"${TMPDIR:-/tmp}/embedding-blindspot-browser.out\" 2>&1",
+      "rc": 0
+    }
+  ],
+  "limits": [
+    "Headless Chromium 156.0.8078.4 on a local static server at /embedding-blindspot/ completed all 30 routes at 1440 × 900 and 390 × 844. The opening route and main controls passed keyboard-only checks. The production GitHub Pages host, other browser engines, and screen readers were outside the test scope.",
+    "All 29 browser requests were same-origin GETs under the project path. The local model weights are for offline regeneration. This release checked the bundled benchmark data and vectors. ONNX inference was outside this run.",
+    "Minimum measured palette ratios were 5.80:1 for text pairs and 3.45:1 for interface indicators. Axe detected zero violations in 9 tested states.",
+    "Pixels at the target diamond outline measured below 4.5:1 in 12 of 120 goal-label states. The minimum was 1.00:1. The map layout follows the original UI.",
+    "One browser run ended with code 143 after writing its report. The repeat run exited 0.",
+    "The benchmark covers one English word-pair dataset, one model on isolated words, and one character n-gram baseline."
+  ]
+}

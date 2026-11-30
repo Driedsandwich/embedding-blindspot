@@ -1,0 +1,31 @@
+id,pairRank,start,goal,human,ai,ngram,shortest,route
+1,1,bubble,suds,8.57,0.1863212744013687,0.0,5,bubble → glass → wood → tree → root → suds
+2,2,think,rationalize,8.25,0.2231587287306736,0.0,6,think → thinking → belief → logic → math → multiply → rationalize
+3,3,buddy,companion,8.65,0.2613942550931336,0.0,4,buddy → buddies → comrades → colleague → companion
+4,4,keep,possess,8.27,0.2572060782042812,0.0,4,keep → keeps → holding → possession → possess
+5,5,contemplate,think,8.82,0.28725855647143406,0.0,3,contemplate → proposal → idea → think
+6,6,confident,sure,8.27,0.274575820540055,0.0,4,confident → chances → likely → certainly → sure
+7,7,noise,racket,8.1,0.2716260338731833,0.0,4,noise → sound → music → guitar → racket
+8,8,plenty,abundance,8.97,0.3160652375893107,0.0,4,plenty → thousands → billion → population → abundance
+9,9,steeple,chapel,7.08,0.1378345652026769,0.0,5,steeple → climb → mountain → tower → cathedral → chapel
+10,10,satisfy,please,7.67,0.2575186329460935,0.0,4,satisfy → provide → give → lets → please
+11,11,right,justice,7.05,0.16770196520728894,0.0,4,right → properly → proper → responsible → justice
+12,12,comprehend,know,7.63,0.2630255818164075,0.0,3,comprehend → understanding → understood → know
+13,13,strength,might,7.07,0.2045985845459659,0.0,4,strength → ability → capable → could → might
+14,14,proclaim,announce,8.18,0.31479778919643264,0.0,4,proclaim → pro → official → announcement → announce
+15,15,bad,immoral,7.62,0.2875235280070582,0.0,4,bad → rubbish → junk → illegal → immoral
+16,16,compare,analyze,8.1,0.3240875877888208,0.06666666666666667,3,compare → test → examine → analyze
+17,17,come,attend,8.1,0.3291991212542451,0.0,4,come → coming → going → visiting → attend
+18,18,dumb,dense,7.27,0.2922626969276948,0.10050378152592121,4,dumb → lame → rough → pure → dense
+19,19,way,manner,7.62,0.32328219582594064,0.0,5,way → ways → carefully → gently → polite → manner
+20,20,dreary,dull,8.25,0.361429714387428,0.09245003270420485,3,dreary → smooth → sharp → dull
+21,21,timber,log,8.05,0.3595968110544481,0.0,3,timber → tree → branch → log
+22,22,announce,declare,9.08,0.39837973558421064,0.06262242910851495,5,announce → release → operating → operation → operator → declare
+23,23,take,possess,7.2,0.3252276002568887,0.0,3,take → your → own → possess
+24,24,begin,go,7.42,0.34039580905761696,0.0,3,begin → started → went → go
+25,25,join,add,8.1,0.37465933490051856,0.0,3,join → joined → invited → add
+26,26,sense,intuition,7.68,0.36290201037588254,0.0,5,sense → explanation → reason → purpose → advantage → intuition
+27,28,heroine,hero,8.78,0.4115627072792769,0.6024640760767093,3,heroine → character → heroes → hero
+28,30,student,pupil,9.35,0.4268654510328802,0.0,4,student → studying → examine → staring → pupil
+29,32,image,reflection,7.27,0.3602802861551158,0.0,6,image → figure → shape → belly → gut → absorb → reflection
+30,33,certain,sure,8.42,0.4096510030403144,0.0,3,certain → surely → certainly → sure

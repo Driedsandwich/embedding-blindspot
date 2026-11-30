@@ -1,0 +1,426 @@
+{
+  "chromium": "156.0.8078.4",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "sitePath": "/embedding-blindspot/",
+  "screenshots": [
+    "desktop-1440x900-start.png",
+    "desktop-1440x900-after-move.png",
+    "mobile-390x844-start.png",
+    "mobile-390x844-after-move.png"
+  ],
+  "keyboard": [
+    "Next word",
+    "Undo",
+    "Restart",
+    "Hint",
+    "More words",
+    "Sort",
+    "Rules dialog",
+    "Reveal route",
+    "Open study",
+    "Back to play",
+    "Challenge picker",
+    "Recover from move limit",
+    "Open credits"
+  ],
+  "axeStatesWithoutViolations": [
+    "desktop opening",
+    "desktop after one move",
+    "desktop reached target",
+    "desktop expanded neighbors",
+    "desktop move limit",
+    "how to play dialog",
+    "study",
+    "mobile opening",
+    "mobile after one move"
+  ],
+  "paletteContrast": [
+    {
+      "foreground": "ink",
+      "background": "panel",
+      "minimum": 4.5,
+      "ratio": 15.48
+    },
+    {
+      "foreground": "ink",
+      "background": "paper",
+      "minimum": 4.5,
+      "ratio": 14.44
+    },
+    {
+      "foreground": "ink",
+      "background": "pale",
+      "minimum": 4.5,
+      "ratio": 12.42
+    },
+    {
+      "foreground": "muted",
+      "background": "panel",
+      "minimum": 4.5,
+      "ratio": 7.42
+    },
+    {
+      "foreground": "muted",
+      "background": "paper",
+      "minimum": 4.5,
+      "ratio": 6.92
+    },
+    {
+      "foreground": "muted",
+      "background": "pale",
+      "minimum": 4.5,
+      "ratio": 5.95
+    },
+    {
+      "foreground": "disabled",
+      "background": "paper",
+      "minimum": 4.5,
+      "ratio": 5.8
+    },
+    {
+      "foreground": "panel",
+      "background": "ink",
+      "minimum": 4.5,
+      "ratio": 15.48
+    },
+    {
+      "foreground": "panel",
+      "background": "edge",
+      "minimum": 4.5,
+      "ratio": 8.16
+    },
+    {
+      "foreground": "focus",
+      "background": "paper",
+      "minimum": 3,
+      "ratio": 7.21
+    },
+    {
+      "foreground": "focus",
+      "background": "panel",
+      "minimum": 3,
+      "ratio": 7.73
+    },
+    {
+      "foreground": "focus",
+      "background": "pale",
+      "minimum": 3,
+      "ratio": 6.2
+    },
+    {
+      "foreground": "focus",
+      "background": "terrain-paper",
+      "minimum": 3,
+      "ratio": 6.53
+    },
+    {
+      "foreground": "focus",
+      "background": "terrain-crest",
+      "minimum": 3,
+      "ratio": 5.5
+    },
+    {
+      "foreground": "focus",
+      "background": "terrain-line",
+      "minimum": 3,
+      "ratio": 4.13
+    },
+    {
+      "foreground": "focus",
+      "background": "terrain-index",
+      "minimum": 3,
+      "ratio": 3.45
+    },
+    {
+      "foreground": "focus",
+      "background": "terrain-hatch",
+      "minimum": 3,
+      "ratio": 4.63
+    },
+    {
+      "foreground": "focus",
+      "background": "terrain-grain",
+      "minimum": 3,
+      "ratio": 5.66
+    },
+    {
+      "foreground": "ink",
+      "background": "terrain-paper",
+      "minimum": 3,
+      "ratio": 13.09
+    },
+    {
+      "foreground": "ink",
+      "background": "terrain-crest",
+      "minimum": 3,
+      "ratio": 11.03
+    },
+    {
+      "foreground": "ink",
+      "background": "terrain-line",
+      "minimum": 3,
+      "ratio": 8.27
+    },
+    {
+      "foreground": "ink",
+      "background": "terrain-index",
+      "minimum": 3,
+      "ratio": 6.91
+    },
+    {
+      "foreground": "ink",
+      "background": "terrain-hatch",
+      "minimum": 3,
+      "ratio": 9.28
+    },
+    {
+      "foreground": "ink",
+      "background": "terrain-grain",
+      "minimum": 3,
+      "ratio": 11.33
+    },
+    {
+      "foreground": "edge",
+      "background": "terrain-paper",
+      "minimum": 3,
+      "ratio": 6.89
+    },
+    {
+      "foreground": "edge",
+      "background": "terrain-crest",
+      "minimum": 3,
+      "ratio": 5.81
+    },
+    {
+      "foreground": "edge",
+      "background": "terrain-line",
+      "minimum": 3,
+      "ratio": 4.36
+    },
+    {
+      "foreground": "edge",
+      "background": "terrain-index",
+      "minimum": 3,
+      "ratio": 3.64
+    },
+    {
+      "foreground": "edge",
+      "background": "terrain-hatch",
+      "minimum": 3,
+      "ratio": 4.89
+    },
+    {
+      "foreground": "edge",
+      "background": "terrain-grain",
+      "minimum": 3,
+      "ratio": 5.97
+    },
+    {
+      "foreground": "trail",
+      "background": "terrain-paper",
+      "minimum": 3,
+      "ratio": 6.81
+    },
+    {
+      "foreground": "trail",
+      "background": "terrain-crest",
+      "minimum": 3,
+      "ratio": 5.74
+    },
+    {
+      "foreground": "trail",
+      "background": "terrain-line",
+      "minimum": 3,
+      "ratio": 4.31
+    },
+    {
+      "foreground": "trail",
+      "background": "terrain-index",
+      "minimum": 3,
+      "ratio": 3.6
+    },
+    {
+      "foreground": "trail",
+      "background": "terrain-hatch",
+      "minimum": 3,
+      "ratio": 4.84
+    },
+    {
+      "foreground": "trail",
+      "background": "terrain-grain",
+      "minimum": 3,
+      "ratio": 5.9
+    },
+    {
+      "foreground": "line",
+      "background": "paper",
+      "minimum": 3,
+      "ratio": 5.43
+    },
+    {
+      "foreground": "line",
+      "background": "panel",
+      "minimum": 3,
+      "ratio": 5.83
+    },
+    {
+      "foreground": "line",
+      "background": "pale",
+      "minimum": 3,
+      "ratio": 4.67
+    },
+    {
+      "foreground": "ink",
+      "background": "pale",
+      "minimum": 3,
+      "ratio": 12.42
+    }
+  ],
+  "targetContrast": {
+    "statesMeasured": 120,
+    "threshold": 4.5,
+    "minimum": 1,
+    "belowThreshold": [
+      {
+        "viewport": "desktop",
+        "board": 2,
+        "goal": "rationalize",
+        "state": "opening",
+        "count": 359,
+        "belowAA": 14,
+        "minimum": 1
+      },
+      {
+        "viewport": "desktop",
+        "board": 2,
+        "goal": "rationalize",
+        "state": "reached",
+        "count": 359,
+        "belowAA": 2,
+        "minimum": 1.3929717082112434
+      },
+      {
+        "viewport": "desktop",
+        "board": 3,
+        "goal": "companion",
+        "state": "opening",
+        "count": 384,
+        "belowAA": 15,
+        "minimum": 1
+      },
+      {
+        "viewport": "desktop",
+        "board": 3,
+        "goal": "companion",
+        "state": "reached",
+        "count": 384,
+        "belowAA": 1,
+        "minimum": 2.566123138356627
+      },
+      {
+        "viewport": "desktop",
+        "board": 8,
+        "goal": "abundance",
+        "state": "opening",
+        "count": 394,
+        "belowAA": 13,
+        "minimum": 1
+      },
+      {
+        "viewport": "desktop",
+        "board": 8,
+        "goal": "abundance",
+        "state": "reached",
+        "count": 394,
+        "belowAA": 7,
+        "minimum": 1.3727384810025773
+      },
+      {
+        "viewport": "mobile",
+        "board": 2,
+        "goal": "rationalize",
+        "state": "opening",
+        "count": 178,
+        "belowAA": 2,
+        "minimum": 1
+      },
+      {
+        "viewport": "mobile",
+        "board": 2,
+        "goal": "rationalize",
+        "state": "reached",
+        "count": 178,
+        "belowAA": 3,
+        "minimum": 1.3271941832630676
+      },
+      {
+        "viewport": "mobile",
+        "board": 15,
+        "goal": "immoral",
+        "state": "reached",
+        "count": 137,
+        "belowAA": 2,
+        "minimum": 1.2493972497635517
+      },
+      {
+        "viewport": "mobile",
+        "board": 26,
+        "goal": "intuition",
+        "state": "opening",
+        "count": 144,
+        "belowAA": 1,
+        "minimum": 1.1058195297491022
+      },
+      {
+        "viewport": "mobile",
+        "board": 26,
+        "goal": "intuition",
+        "state": "reached",
+        "count": 144,
+        "belowAA": 1,
+        "minimum": 1.5344365279331085
+      },
+      {
+        "viewport": "mobile",
+        "board": 29,
+        "goal": "reflection",
+        "state": "opening",
+        "count": 161,
+        "belowAA": 1,
+        "minimum": 1.4283747959464996
+      }
+    ]
+  },
+  "desktopRoutesPlayed": 30,
+  "mobileRoutesPlayed": 30,
+  "mobileMapOverlaps": [],
+  "totalRequests": 29,
+  "assets": [
+    "app.mjs",
+    "core.mjs",
+    "credits.txt",
+    "data/embeddings.f32",
+    "data/map.json",
+    "data/neighbors.u16",
+    "data/study.json",
+    "fonts/dm-sans-latin-400-normal.woff2",
+    "fonts/dm-sans-latin-600-normal.woff2",
+    "fonts/dm-sans-latin-700-normal.woff2",
+    "fonts/newsreader-latin-500-normal.woff2",
+    "fonts/newsreader-latin-600-normal.woff2",
+    "index.html",
+    "style.css",
+    "word-map.mjs"
+  ],
+  "unexpectedRequests": 0,
+  "pageErrors": 0
+}

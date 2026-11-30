@@ -1,0 +1,739 @@
+{
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "pairs": 999,
+  "withAI": 0.44618308079082153,
+  "withoutAI": 0.025260543200330596,
+  "challenges": [
+    {
+      "id": 1,
+      "pairRank": 1,
+      "start": "bubble",
+      "goal": "suds",
+      "human": 8.57,
+      "ai": 0.1863212744013687,
+      "ngram": 0.0,
+      "shortest": 5,
+      "route": [
+        "bubble",
+        "glass",
+        "wood",
+        "tree",
+        "root",
+        "suds"
+      ]
+    },
+    {
+      "id": 2,
+      "pairRank": 2,
+      "start": "think",
+      "goal": "rationalize",
+      "human": 8.25,
+      "ai": 0.2231587287306736,
+      "ngram": 0.0,
+      "shortest": 6,
+      "route": [
+        "think",
+        "thinking",
+        "belief",
+        "logic",
+        "math",
+        "multiply",
+        "rationalize"
+      ]
+    },
+    {
+      "id": 3,
+      "pairRank": 3,
+      "start": "buddy",
+      "goal": "companion",
+      "human": 8.65,
+      "ai": 0.2613942550931336,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "buddy",
+        "buddies",
+        "comrades",
+        "colleague",
+        "companion"
+      ]
+    },
+    {
+      "id": 4,
+      "pairRank": 4,
+      "start": "keep",
+      "goal": "possess",
+      "human": 8.27,
+      "ai": 0.2572060782042812,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "keep",
+        "keeps",
+        "holding",
+        "possession",
+        "possess"
+      ]
+    },
+    {
+      "id": 5,
+      "pairRank": 5,
+      "start": "contemplate",
+      "goal": "think",
+      "human": 8.82,
+      "ai": 0.28725855647143406,
+      "ngram": 0.0,
+      "shortest": 3,
+      "route": [
+        "contemplate",
+        "proposal",
+        "idea",
+        "think"
+      ]
+    },
+    {
+      "id": 6,
+      "pairRank": 6,
+      "start": "confident",
+      "goal": "sure",
+      "human": 8.27,
+      "ai": 0.274575820540055,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "confident",
+        "chances",
+        "likely",
+        "certainly",
+        "sure"
+      ]
+    },
+    {
+      "id": 7,
+      "pairRank": 7,
+      "start": "noise",
+      "goal": "racket",
+      "human": 8.1,
+      "ai": 0.2716260338731833,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "noise",
+        "sound",
+        "music",
+        "guitar",
+        "racket"
+      ]
+    },
+    {
+      "id": 8,
+      "pairRank": 8,
+      "start": "plenty",
+      "goal": "abundance",
+      "human": 8.97,
+      "ai": 0.3160652375893107,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "plenty",
+        "thousands",
+        "billion",
+        "population",
+        "abundance"
+      ]
+    },
+    {
+      "id": 9,
+      "pairRank": 9,
+      "start": "steeple",
+      "goal": "chapel",
+      "human": 7.08,
+      "ai": 0.1378345652026769,
+      "ngram": 0.0,
+      "shortest": 5,
+      "route": [
+        "steeple",
+        "climb",
+        "mountain",
+        "tower",
+        "cathedral",
+        "chapel"
+      ]
+    },
+    {
+      "id": 10,
+      "pairRank": 10,
+      "start": "satisfy",
+      "goal": "please",
+      "human": 7.67,
+      "ai": 0.2575186329460935,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "satisfy",
+        "provide",
+        "give",
+        "lets",
+        "please"
+      ]
+    },
+    {
+      "id": 11,
+      "pairRank": 11,
+      "start": "right",
+      "goal": "justice",
+      "human": 7.05,
+      "ai": 0.16770196520728894,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "right",
+        "properly",
+        "proper",
+        "responsible",
+        "justice"
+      ]
+    },
+    {
+      "id": 12,
+      "pairRank": 12,
+      "start": "comprehend",
+      "goal": "know",
+      "human": 7.63,
+      "ai": 0.2630255818164075,
+      "ngram": 0.0,
+      "shortest": 3,
+      "route": [
+        "comprehend",
+        "understanding",
+        "understood",
+        "know"
+      ]
+    },
+    {
+      "id": 13,
+      "pairRank": 13,
+      "start": "strength",
+      "goal": "might",
+      "human": 7.07,
+      "ai": 0.2045985845459659,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "strength",
+        "ability",
+        "capable",
+        "could",
+        "might"
+      ]
+    },
+    {
+      "id": 14,
+      "pairRank": 14,
+      "start": "proclaim",
+      "goal": "announce",
+      "human": 8.18,
+      "ai": 0.31479778919643264,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "proclaim",
+        "pro",
+        "official",
+        "announcement",
+        "announce"
+      ]
+    },
+    {
+      "id": 15,
+      "pairRank": 15,
+      "start": "bad",
+      "goal": "immoral",
+      "human": 7.62,
+      "ai": 0.2875235280070582,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "bad",
+        "rubbish",
+        "junk",
+        "illegal",
+        "immoral"
+      ]
+    },
+    {
+      "id": 16,
+      "pairRank": 16,
+      "start": "compare",
+      "goal": "analyze",
+      "human": 8.1,
+      "ai": 0.3240875877888208,
+      "ngram": 0.06666666666666667,
+      "shortest": 3,
+      "route": [
+        "compare",
+        "test",
+        "examine",
+        "analyze"
+      ]
+    },
+    {
+      "id": 17,
+      "pairRank": 17,
+      "start": "come",
+      "goal": "attend",
+      "human": 8.1,
+      "ai": 0.3291991212542451,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "come",
+        "coming",
+        "going",
+        "visiting",
+        "attend"
+      ]
+    },
+    {
+      "id": 18,
+      "pairRank": 18,
+      "start": "dumb",
+      "goal": "dense",
+      "human": 7.27,
+      "ai": 0.2922626969276948,
+      "ngram": 0.10050378152592121,
+      "shortest": 4,
+      "route": [
+        "dumb",
+        "lame",
+        "rough",
+        "pure",
+        "dense"
+      ]
+    },
+    {
+      "id": 19,
+      "pairRank": 19,
+      "start": "way",
+      "goal": "manner",
+      "human": 7.62,
+      "ai": 0.32328219582594064,
+      "ngram": 0.0,
+      "shortest": 5,
+      "route": [
+        "way",
+        "ways",
+        "carefully",
+        "gently",
+        "polite",
+        "manner"
+      ]
+    },
+    {
+      "id": 20,
+      "pairRank": 20,
+      "start": "dreary",
+      "goal": "dull",
+      "human": 8.25,
+      "ai": 0.361429714387428,
+      "ngram": 0.09245003270420485,
+      "shortest": 3,
+      "route": [
+        "dreary",
+        "smooth",
+        "sharp",
+        "dull"
+      ]
+    },
+    {
+      "id": 21,
+      "pairRank": 21,
+      "start": "timber",
+      "goal": "log",
+      "human": 8.05,
+      "ai": 0.3595968110544481,
+      "ngram": 0.0,
+      "shortest": 3,
+      "route": [
+        "timber",
+        "tree",
+        "branch",
+        "log"
+      ]
+    },
+    {
+      "id": 22,
+      "pairRank": 22,
+      "start": "announce",
+      "goal": "declare",
+      "human": 9.08,
+      "ai": 0.39837973558421064,
+      "ngram": 0.06262242910851495,
+      "shortest": 5,
+      "route": [
+        "announce",
+        "release",
+        "operating",
+        "operation",
+        "operator",
+        "declare"
+      ]
+    },
+    {
+      "id": 23,
+      "pairRank": 23,
+      "start": "take",
+      "goal": "possess",
+      "human": 7.2,
+      "ai": 0.3252276002568887,
+      "ngram": 0.0,
+      "shortest": 3,
+      "route": [
+        "take",
+        "your",
+        "own",
+        "possess"
+      ]
+    },
+    {
+      "id": 24,
+      "pairRank": 24,
+      "start": "begin",
+      "goal": "go",
+      "human": 7.42,
+      "ai": 0.34039580905761696,
+      "ngram": 0.0,
+      "shortest": 3,
+      "route": [
+        "begin",
+        "started",
+        "went",
+        "go"
+      ]
+    },
+    {
+      "id": 25,
+      "pairRank": 25,
+      "start": "join",
+      "goal": "add",
+      "human": 8.1,
+      "ai": 0.37465933490051856,
+      "ngram": 0.0,
+      "shortest": 3,
+      "route": [
+        "join",
+        "joined",
+        "invited",
+        "add"
+      ]
+    },
+    {
+      "id": 26,
+      "pairRank": 26,
+      "start": "sense",
+      "goal": "intuition",
+      "human": 7.68,
+      "ai": 0.36290201037588254,
+      "ngram": 0.0,
+      "shortest": 5,
+      "route": [
+        "sense",
+        "explanation",
+        "reason",
+        "purpose",
+        "advantage",
+        "intuition"
+      ]
+    },
+    {
+      "id": 27,
+      "pairRank": 28,
+      "start": "heroine",
+      "goal": "hero",
+      "human": 8.78,
+      "ai": 0.4115627072792769,
+      "ngram": 0.6024640760767093,
+      "shortest": 3,
+      "route": [
+        "heroine",
+        "character",
+        "heroes",
+        "hero"
+      ]
+    },
+    {
+      "id": 28,
+      "pairRank": 30,
+      "start": "student",
+      "goal": "pupil",
+      "human": 9.35,
+      "ai": 0.4268654510328802,
+      "ngram": 0.0,
+      "shortest": 4,
+      "route": [
+        "student",
+        "studying",
+        "examine",
+        "staring",
+        "pupil"
+      ]
+    },
+    {
+      "id": 29,
+      "pairRank": 32,
+      "start": "image",
+      "goal": "reflection",
+      "human": 7.27,
+      "ai": 0.3602802861551158,
+      "ngram": 0.0,
+      "shortest": 6,
+      "route": [
+        "image",
+        "figure",
+        "shape",
+        "belly",
+        "gut",
+        "absorb",
+        "reflection"
+      ]
+    },
+    {
+      "id": 30,
+      "pairRank": 33,
+      "start": "certain",
+      "goal": "sure",
+      "human": 8.42,
+      "ai": 0.4096510030403144,
+      "ngram": 0.0,
+      "shortest": 3,
+      "route": [
+        "certain",
+        "surely",
+        "certainly",
+        "sure"
+      ]
+    }
+  ],
+  "blindspots": [
+    {
+      "word1": "bubble",
+      "word2": "suds",
+      "human": 8.57,
+      "ai": 0.1863212744013687,
+      "ngram": 0.0,
+      "humanPercentile": 0.9328657314629258,
+      "aiPercentile": 0.011022044088176353,
+      "gap": 0.9218436873747495,
+      "rank": 1
+    },
+    {
+      "word1": "think",
+      "word2": "rationalize",
+      "human": 8.25,
+      "ai": 0.2231587287306736,
+      "ngram": 0.0,
+      "humanPercentile": 0.906312625250501,
+      "aiPercentile": 0.028056112224448898,
+      "gap": 0.8782565130260521,
+      "rank": 2
+    },
+    {
+      "word1": "buddy",
+      "word2": "companion",
+      "human": 8.65,
+      "ai": 0.2613942550931336,
+      "ngram": 0.0,
+      "humanPercentile": 0.937374749498998,
+      "aiPercentile": 0.07515030060120241,
+      "gap": 0.8622244488977956,
+      "rank": 3
+    },
+    {
+      "word1": "keep",
+      "word2": "possess",
+      "human": 8.27,
+      "ai": 0.2572060782042812,
+      "ngram": 0.0,
+      "humanPercentile": 0.9103206412825652,
+      "aiPercentile": 0.07014028056112225,
+      "gap": 0.8401803607214429,
+      "rank": 4
+    },
+    {
+      "word1": "contemplate",
+      "word2": "think",
+      "human": 8.82,
+      "ai": 0.28725855647143406,
+      "ngram": 0.0,
+      "humanPercentile": 0.9539078156312625,
+      "aiPercentile": 0.11723446893787576,
+      "gap": 0.8366733466933868,
+      "rank": 5
+    },
+    {
+      "word1": "confident",
+      "word2": "sure",
+      "human": 8.27,
+      "ai": 0.274575820540055,
+      "ngram": 0.0,
+      "humanPercentile": 0.9103206412825652,
+      "aiPercentile": 0.09619238476953908,
+      "gap": 0.814128256513026,
+      "rank": 6
+    },
+    {
+      "word1": "racket",
+      "word2": "noise",
+      "human": 8.1,
+      "ai": 0.2716260338731833,
+      "ngram": 0.0,
+      "humanPercentile": 0.8927855711422845,
+      "aiPercentile": 0.09018036072144289,
+      "gap": 0.8026052104208417,
+      "rank": 7
+    },
+    {
+      "word1": "abundance",
+      "word2": "plenty",
+      "human": 8.97,
+      "ai": 0.3160652375893107,
+      "ngram": 0.0,
+      "humanPercentile": 0.9644288577154309,
+      "aiPercentile": 0.16633266533066132,
+      "gap": 0.7980961923847696,
+      "rank": 8
+    },
+    {
+      "word1": "steeple",
+      "word2": "chapel",
+      "human": 7.08,
+      "ai": 0.1378345652026769,
+      "ngram": 0.0,
+      "humanPercentile": 0.7840681362725451,
+      "aiPercentile": 0.002004008016032064,
+      "gap": 0.7820641282565131,
+      "rank": 9
+    },
+    {
+      "word1": "satisfy",
+      "word2": "please",
+      "human": 7.67,
+      "ai": 0.2575186329460935,
+      "ngram": 0.0,
+      "humanPercentile": 0.8527054108216433,
+      "aiPercentile": 0.07114228456913828,
+      "gap": 0.781563126252505,
+      "rank": 10
+    },
+    {
+      "word1": "right",
+      "word2": "justice",
+      "human": 7.05,
+      "ai": 0.16770196520728894,
+      "ngram": 0.0,
+      "humanPercentile": 0.7770541082164328,
+      "aiPercentile": 0.004008016032064128,
+      "gap": 0.7730460921843687,
+      "rank": 11
+    },
+    {
+      "word1": "know",
+      "word2": "comprehend",
+      "human": 7.63,
+      "ai": 0.2630255818164075,
+      "ngram": 0.0,
+      "humanPercentile": 0.8486973947895792,
+      "aiPercentile": 0.07715430861723446,
+      "gap": 0.7715430861723447,
+      "rank": 12
+    },
+    {
+      "word1": "strength",
+      "word2": "might",
+      "human": 7.07,
+      "ai": 0.2045985845459659,
+      "ngram": 0.0,
+      "humanPercentile": 0.781062124248497,
+      "aiPercentile": 0.017034068136272545,
+      "gap": 0.7640280561122245,
+      "rank": 13
+    },
+    {
+      "word1": "proclaim",
+      "word2": "announce",
+      "human": 8.18,
+      "ai": 0.31479778919643264,
+      "ngram": 0.0,
+      "humanPercentile": 0.9028056112224448,
+      "aiPercentile": 0.1623246492985972,
+      "gap": 0.7404809619238477,
+      "rank": 14
+    },
+    {
+      "word1": "bad",
+      "word2": "immoral",
+      "human": 7.62,
+      "ai": 0.2875235280070582,
+      "ngram": 0.0,
+      "humanPercentile": 0.842685370741483,
+      "aiPercentile": 0.11823647294589178,
+      "gap": 0.7244488977955912,
+      "rank": 15
+    },
+    {
+      "word1": "compare",
+      "word2": "analyze",
+      "human": 8.1,
+      "ai": 0.3240875877888208,
+      "ngram": 0.06666666666666667,
+      "humanPercentile": 0.8927855711422845,
+      "aiPercentile": 0.187374749498998,
+      "gap": 0.7054108216432866,
+      "rank": 16
+    },
+    {
+      "word1": "come",
+      "word2": "attend",
+      "human": 8.1,
+      "ai": 0.3291991212542451,
+      "ngram": 0.0,
+      "humanPercentile": 0.8927855711422845,
+      "aiPercentile": 0.19939879759519039,
+      "gap": 0.6933867735470942,
+      "rank": 17
+    },
+    {
+      "word1": "dumb",
+      "word2": "dense",
+      "human": 7.27,
+      "ai": 0.2922626969276948,
+      "ngram": 0.10050378152592121,
+      "humanPercentile": 0.8051102204408818,
+      "aiPercentile": 0.12424849699398798,
+      "gap": 0.6808617234468938,
+      "rank": 18
+    },
+    {
+      "word1": "way",
+      "word2": "manner",
+      "human": 7.62,
+      "ai": 0.32328219582594064,
+      "ngram": 0.0,
+      "humanPercentile": 0.842685370741483,
+      "aiPercentile": 0.1843687374749499,
+      "gap": 0.6583166332665331,
+      "rank": 19
+    },
+    {
+      "word1": "dreary",
+      "word2": "dull",
+      "human": 8.25,
+      "ai": 0.361429714387428,
+      "ngram": 0.09245003270420485,
+      "humanPercentile": 0.906312625250501,
+      "aiPercentile": 0.2745490981963928,
+      "gap": 0.6317635270541082,
+      "rank": 20
+    }
+  ]
+}

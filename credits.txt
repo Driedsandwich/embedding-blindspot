@@ -1,0 +1,27 @@
+Embedding Blindspot
+Data and attribution
+
+SimLex-999 by Felix Hill, Roi Reichart and Anna Korhonen (2015).
+Paper · https://aclanthology.org/J15-4004/
+Original release · https://fh295.github.io/simlex.html
+Licensed distribution · https://huggingface.co/datasets/Yuti/SimLex-999
+Distribution license · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+We retain the word pairs and human scores, compute two new similarity scores,
+rank the differences, and select the displayed challenges from those results.
+
+The navigation vocabulary adapts the 2018 English FrequencyWords list by Hermit Dave.
+Source and content license · https://github.com/hermitdave/FrequencyWords
+The adapted vocabulary is shared under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+We filter the frequency list against CMUdict, add SimLex terms, and sort the result.
+
+CMUdict is copyright 1993–2015 Carnegie Mellon University.
+Source and notice · https://github.com/cmusphinx/cmudict
+
+Embeddings use all-MiniLM-L6-v2 by sentence-transformers, via Xenova's ONNX export.
+Model · https://huggingface.co/Xenova/all-MiniLM-L6-v2
+Model license · Apache-2.0 · https://www.apache.org/licenses/LICENSE-2.0
+
+The interface embeds Newsreader and DM Sans under SIL OFL 1.1.
+Newsreader license · ./fonts/newsreader-OFL.txt
+DM Sans license · ./fonts/dm-sans-OFL.txt
