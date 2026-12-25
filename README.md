@@ -63,6 +63,7 @@ npm run serve
 ```
 
 ```sh
+# Needs at least Python 3.12 (required by the pinned numpy==2.5.5)
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/precompute.py
